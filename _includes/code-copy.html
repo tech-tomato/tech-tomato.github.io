@@ -1,0 +1,98 @@
+<!-- Code block copy button (auto-injected into every code block) -->
+<style>
+  .code-copy-btn {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    z-index: 10;
+    padding: 1px 8px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #888;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .code-copy-wrapper:hover .code-copy-btn { opacity: 1; }
+  .code-copy-btn:hover { color: #333; border-color: #bbb; }
+  .code-copy-btn.copied { color: #28a745; border-color: #28a745; opacity: 1; }
+</style>
+
+<script>
+(function () {
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error("execCommand failed"));
+      } catch (e) {
+        document.body.removeChild(ta);
+        reject(e);
+      }
+    });
+  }
+
+  function addCopyButtons() {
+    var pres = document.querySelectorAll("pre");
+    for (var i = 0; i < pres.length; i++) {
+      var pre = pres[i];
+      // Skip rouge line-number column
+      if (pre.classList.contains("lineno") || pre.closest(".rouge-gutter")) continue;
+      if (pre.querySelector(".code-copy-btn")) continue;
+
+      var wrapper = pre.closest(".highlighter-rouge") || pre;
+      if (wrapper.querySelector(".code-copy-btn")) continue;
+
+      wrapper.classList.add("code-copy-wrapper");
+      if (window.getComputedStyle(wrapper).position === "static") {
+        wrapper.style.position = "relative";
+      }
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "code-copy-btn";
+      btn.textContent = "复制";
+      btn.setAttribute("aria-label", "复制代码");
+
+      btn.addEventListener("click", function () {
+        var codeCell = wrapper.querySelector(".rouge-code");
+        var codeEl = codeCell ? codeCell.querySelector("code") : pre.querySelector("code");
+        var text = (codeEl || codeCell || pre).textContent.replace(/\n$/, "");
+        copyText(text).then(function () {
+          btn.textContent = "已复制";
+          btn.classList.add("copied");
+          setTimeout(function () {
+            btn.textContent = "复制";
+            btn.classList.remove("copied");
+          }, 1600);
+        }).catch(function () {
+          btn.textContent = "复制失败";
+          setTimeout(function () { btn.textContent = "复制"; }, 1600);
+        });
+      });
+
+      wrapper.appendChild(btn);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", addCopyButtons);
+  } else {
+    addCopyButtons();
+  }
+})();
+</script>
