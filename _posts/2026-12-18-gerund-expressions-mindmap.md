@@ -21,7 +21,8 @@ tags:
 .mm-fullscreen-btn:hover { background: #f0f0f0; }
 .markmap-container { width: 100%; border: 1px solid #e8e8e8; border-radius: 6px; overflow: hidden; background: #fff; }
 .markmap-container > .markmap { width: 100%; height: 88vh; min-height: 620px; }
-.markmap-container svg { display: block; width: 100%; height: 100%; }
+.markmap-container svg { display: block; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; cursor: grab; }
+.markmap-container svg:active { cursor: grabbing; }
 .markmap-container:fullscreen { width: 100vw; height: 100vh; border: none; border-radius: 0; }
 .markmap-container:fullscreen > .markmap { width: 100vw; height: 100vh; min-height: 0; }
 </style>
