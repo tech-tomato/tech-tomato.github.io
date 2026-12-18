@@ -143,8 +143,6 @@ tags:
     var mm = window.markmap.Markmap.create(svg, {});
     mm.setData(root).then(function () {
       mm.fit();
-      // 展开/收起节点后自动重新居中缩放，避免新节点超出可视区
-      el.addEventListener('click', function () { setTimeout(function () { mm.fit(); }, 350); });
     });
     // 一键全屏：容器铺满屏幕后需重新 fit，否则尺寸变化导致留白
     var container = document.querySelector('.markmap-container');
