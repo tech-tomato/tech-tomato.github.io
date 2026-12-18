@@ -16,7 +16,9 @@ tags:
 这是一份工作中常用的动名词表达手册，涵盖**先后顺序**的句式、一词多义的**扩词解意**，以及 IATF16949 条款里的高频**条款词汇**。下方为可交互思维导图：点击节点可展开/收起，拖拽平移，滚轮缩放。
 
 <style>
-.markmap-container { height: 78vh; min-height: 520px; width: 100%; border: 1px solid #e8e8e8; border-radius: 6px; overflow: hidden; }
+.markmap-container { width: 100%; border: 1px solid #e8e8e8; border-radius: 6px; overflow: hidden; }
+.markmap-container > .markmap { width: 100%; height: 78vh; min-height: 520px; }
+.markmap-container svg { display: block; width: 100%; height: 100%; }
 </style>
 
 <div class="markmap-container">
