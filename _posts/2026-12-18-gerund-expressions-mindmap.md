@@ -118,7 +118,31 @@ tags:
 </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/markmap-autoloader@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-lib@0.18.13/dist/browser/index.iife.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markmap-view@0.18.13/dist/browser/index.js"></script>
+<script>
+(function () {
+  function init() {
+    var el = document.querySelector('.markmap');
+    if (!el || !window.markmap || !window.markmap.Markmap || !window.markmap.Transformer) return;
+    var src = el.querySelector('script[type="text/template"]');
+    if (!src) return;
+    var md = src.textContent.trim();
+    var root = new window.markmap.Transformer().transform(md).root;
+    el.innerHTML = '<svg></svg>';
+    var svg = el.firstChild;
+    var mm = window.markmap.Markmap.create(svg, { initialExpandLevel: 2 });
+    mm.setData(root).then(function () {
+      mm.fit();
+      // 展开/收起节点后自动重新居中缩放，避免新节点超出可视区
+      el.addEventListener('click', function () { setTimeout(function () { mm.fit(); }, 350); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 
 <details>
 <summary>文字版大纲（导图加载失败时可展开查看）</summary>
@@ -163,4 +187,4 @@ tags:
 
 </details>
 
-> 提示：上方为可交互思维导图，点击节点可展开/收起、拖拽平移、滚轮缩放；脚本从 cdn.jsdelivr.net 加载，若无法显示可展开下方文字版大纲。
+> 提示：导图初始只展开「先后顺序 / 扩词解意 / 条款词汇」三大分支，**点击彩色圆点**可逐层展开/收起，空白处拖拽可平移、滚轮缩放。脚本从 cdn.jsdelivr.net 加载，若无法显示可展开下方文字版大纲。
