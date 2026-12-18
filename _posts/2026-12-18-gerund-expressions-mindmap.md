@@ -16,11 +16,18 @@ tags:
 这是一份工作中常用的动名词表达手册，涵盖**先后顺序**的句式、一词多义的**扩词解意**，以及 IATF16949 条款里的高频**条款词汇**。下方为可交互思维导图：点击节点可展开/收起，拖拽平移，滚轮缩放。
 
 <style>
-.markmap-container { width: 100%; border: 1px solid #e8e8e8; border-radius: 6px; overflow: hidden; }
+.markmap-wrap { position: relative; }
+.mm-fullscreen-btn { position: absolute; top: 8px; right: 8px; z-index: 10; padding: 5px 12px; font-size: 13px; cursor: pointer; border: 1px solid #ccc; border-radius: 4px; background: rgba(255,255,255,.9); color: #333; }
+.mm-fullscreen-btn:hover { background: #f0f0f0; }
+.markmap-container { width: 100%; border: 1px solid #e8e8e8; border-radius: 6px; overflow: hidden; background: #fff; }
 .markmap-container > .markmap { width: 100%; height: 78vh; min-height: 520px; }
 .markmap-container svg { display: block; width: 100%; height: 100%; }
+.markmap-container:fullscreen { width: 100vw; height: 100vh; border: none; border-radius: 0; }
+.markmap-container:fullscreen > .markmap { width: 100vw; height: 100vh; min-height: 0; }
 </style>
 
+<div class="markmap-wrap">
+<button class="mm-fullscreen-btn" type="button" title="全屏查看思维导图">⛶ 全屏</button>
 <div class="markmap-container">
 <div class="markmap">
 <script type="text/template">
@@ -117,6 +124,7 @@ tags:
 </script>
 </div>
 </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markmap-lib@0.18.13/dist/browser/index.iife.js"></script>
@@ -138,6 +146,22 @@ tags:
       // 展开/收起节点后自动重新居中缩放，避免新节点超出可视区
       el.addEventListener('click', function () { setTimeout(function () { mm.fit(); }, 350); });
     });
+    // 一键全屏：容器铺满屏幕后需重新 fit，否则尺寸变化导致留白
+    var container = document.querySelector('.markmap-container');
+    var btn = document.querySelector('.mm-fullscreen-btn');
+    if (btn && container) {
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (document.fullscreenElement) {
+          document.exitFullscreen();
+        } else if (container.requestFullscreen) {
+          container.requestFullscreen();
+        }
+      });
+      document.addEventListener('fullscreenchange', function () {
+        setTimeout(function () { mm.fit(); }, 120);
+      });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
@@ -187,4 +211,4 @@ tags:
 
 </details>
 
-> 提示：导图初始只展开「先后顺序 / 扩词解意 / 条款词汇」三大分支，**点击彩色圆点**可逐层展开/收起，空白处拖拽可平移、滚轮缩放。脚本从 cdn.jsdelivr.net 加载，若无法显示可展开下方文字版大纲。
+> 提示：导图初始只展开「先后顺序 / 扩词解意 / 条款词汇」三大分支，**点击彩色圆点**可逐层展开/收起，空白处拖拽可平移、滚轮缩放；点右上角「⛶ 全屏」可全屏查看（按 Esc 退出）。脚本从 cdn.jsdelivr.net 加载，若无法显示可展开下方文字版大纲。
