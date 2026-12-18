@@ -2,7 +2,8 @@
 layout:     post
 title:      "动名词表达手册：先后顺序 · 扩词解意 · 条款词汇"
 subtitle:   "可交互思维导图（markmap）"
-date:       2026-12-18
+date:       2026-01-24
+permalink:  /2026/12/18/gerund-expressions-mindmap/
 author:     "allen"
 header-img: "img/bg/bg-blue1.jpg"
 tags:
