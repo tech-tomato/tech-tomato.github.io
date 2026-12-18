@@ -13,7 +13,7 @@ tags:
     - 职场沟通
 ---
 
-这是一份工作中常用的动名词表达手册，涵盖**先后顺序**的句式、一词多义的**扩词解意**，以及 IATF16949 条款里的高频**条款词汇**。下方为可交互思维导图：点击节点可展开/收起，拖拽平移，滚轮缩放。
+这是一份工作中常用的动名词表达手册，涵盖**先后顺序**的句式、一词多义的**扩词解意**，以及 IATF16949 条款里的高频**条款词汇**。下方为可交互思维导图：在文字或空白处按住拖动即可平移，滚轮缩放，点击彩色圆点可展开/收起分支。
 
 <style>
 .markmap-wrap { position: relative; }
@@ -23,6 +23,10 @@ tags:
 .markmap-container > .markmap { width: 100%; height: 88vh; min-height: 620px; }
 .markmap-container svg { display: block; width: 100%; height: 100%; -webkit-user-select: none; user-select: none; cursor: grab; }
 .markmap-container svg:active { cursor: grabbing; }
+/* 让文字节点不拦截指针事件：在文字上按住拖动也能平移画布（折叠仍用彩色圆点） */
+.markmap-container .markmap-node text,
+.markmap-container .markmap-node foreignObject,
+.markmap-container .markmap-node foreignObject > * { pointer-events: none; }
 .markmap-container:fullscreen { width: 100vw; height: 100vh; border: none; border-radius: 0; }
 .markmap-container:fullscreen > .markmap { width: 100vw; height: 100vh; min-height: 0; }
 </style>
@@ -210,4 +214,4 @@ tags:
 
 </details>
 
-> 提示：导图初始即**全部展开**（先后顺序 / 扩词解意 / 条款词汇三大分支及全部细节）；**点击彩色圆点**可收起/展开某分支，空白处拖拽可平移、滚轮缩放；节点较多字偏小时，点右上角「⛶ 全屏」全屏查看（按 Esc 退出）。脚本从 cdn.jsdelivr.net 加载，若无法显示可展开下方文字版大纲。
+> 提示：导图初始即**全部展开**（先后顺序 / 扩词解意 / 条款词汇三大分支及全部细节）；在**文字或空白处按住拖动均可平移**、滚轮缩放（**点击彩色圆点**可收起/展开某分支）；节点较多字偏小时，点右上角「⛶ 全屏」全屏查看（按 Esc 退出）。脚本从 cdn.jsdelivr.net 加载，若无法显示可展开下方文字版大纲。
